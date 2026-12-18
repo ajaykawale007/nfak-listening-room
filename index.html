@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shahenshah-e-Qawwali</title>
+<meta name="description" content="A private listening salon for Nusrat Fateh Ali Khan: studio records, live concerts, rare mehfils, meanings, Urdu lexicon, playlists and his life story.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&family=Gulzar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1797597035">
+</head>
+<body>
+
+<aside class="side" id="side">
+  <a class="mono" href="#home" aria-label="Home">
+    <span class="ur">نصرت</span>
+    <span class="mono-en">Nusrat<br><i>Fateh Ali Khan</i></span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#home" data-v="home">Salon</a>
+    <a href="#library" data-v="library">Library</a>
+    <a href="#records" data-v="records">Records</a>
+    <a href="#concerts" data-v="concerts">Concerts</a>
+    <a href="#life" data-v="life">His life</a>
+    <a href="#lexicon" data-v="lexicon">Lexicon</a>
+  </nav>
+  <div class="coll">
+    <p class="kicker">Your collection</p>
+    <a href="#favourites" data-v="favourites" class="fav-link"><span>♥</span> Favourites <em id="favCount">0</em></a>
+    <div id="plNav"></div>
+    <button class="newpl" id="newPl" type="button">+ New playlist</button>
+  </div>
+  <button class="acct" id="ytAcct" type="button">Playing with your YouTube account</button>
+</aside>
+
+<header class="mtop">
+  <button class="burger" id="burger" type="button" aria-label="Menu"><i></i><i></i></button>
+  <a class="mtop-brand" href="#home"><span class="ur">نصرت</span> NFAK</a>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<main id="main" tabindex="-1"></main>
+
+<!-- one YouTube player; docks small, or sits on the stage of the now-playing sheet -->
+<div class="vbox" id="vbox" hidden>
+  <div id="yt"></div>
+  <button class="vexp" id="vexp" type="button" aria-label="Open now playing">⤢</button>
+</div>
+
+<section class="sheet" id="sheet" aria-label="Now playing" hidden>
+  <div class="sheet-bg" id="sheetBg"></div>
+  <button class="sheet-x" id="sheetX" type="button" aria-label="Close">Close <span>↓</span></button>
+  <div class="sheet-stage"></div>
+  <div class="sheet-notes">
+    <p class="kicker" id="npKicker">Now playing</p>
+    <h2 id="npTitle"></h2>
+    <p class="np-up" id="npUp"></p>
+    <div class="np-facts" id="npFacts"></div>
+    <div class="np-act">
+      <button class="pill" id="npFav" type="button">♥ Favourite</button>
+      <button class="pill" id="npAdd" type="button">+ Add to playlist</button>
+      <a class="pill" id="npYt" href="#" target="_blank" rel="noopener">YouTube ↗</a>
+    </div>
+    <div class="np-rate"><span>Your rating</span><span id="npRate"></span></div>
+    <div class="tabs" id="npTabs" role="tablist"></div>
+    <div class="liner" id="npBody"></div>
+    <div class="upnext"><p class="kicker">Up next</p><div id="upNext"></div></div>
+  </div>
+</section>
+
+<footer class="bar" id="bar">
+  <div class="bar-now">
+    <button class="bar-art" id="barArt" type="button" aria-label="Open now playing"><img id="barImg" alt=""></button>
+    <div class="bar-meta"><b id="barTitle">Silence, before the first note</b><span id="barSub">Choose any recording to begin</span></div>
+    <button class="ico heart" id="barFav" type="button" aria-label="Favourite" aria-pressed="false">♥</button>
+    <button class="ico" id="barAdd" type="button" aria-label="Add to playlist">+</button>
+  </div>
+  <div class="bar-mid">
+    <div class="ctl">
+      <button class="ico" id="shuf" type="button" aria-label="Shuffle" aria-pressed="false">⤮</button>
+      <button class="ico" id="prev" type="button" aria-label="Previous">⏮</button>
+      <button class="pp" id="play" type="button" aria-label="Play">▶</button>
+      <button class="ico" id="next" type="button" aria-label="Next">⏭</button>
+      <button class="ico" id="rep" type="button" aria-label="Repeat" aria-pressed="false">↻</button>
+    </div>
+    <div class="prog"><span id="tCur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="tDur">0:00</span></div>
+  </div>
+  <div class="bar-end"><span class="vol-ic">◖</span><input id="vol" type="range" min="0" max="100" value="80" aria-label="Volume"></div>
+</footer>
+
+<div class="menu" id="menu" hidden></div>
+
+<dialog id="acct">
+  <p class="kicker">YouTube account</p>
+  <h3>Already connected, through your browser</h3>
+  <p>This salon uses YouTube's own embedded player, so it plays with whichever YouTube account is signed in in this browser. With Premium, there are no ads. Everything you play appears in your YouTube history.</p>
+  <p>Not signed in? Sign in once on YouTube, then come back and reload.</p>
+  <div class="dlg-act"><a class="pill solid" href="https://www.youtube.com/" target="_blank" rel="noopener">Open YouTube</a>
+  <form method="dialog"><button class="pill">Close</button></form></div>
+</dialog>
+
+<dialog id="nameDlg">
+  <form method="dialog" id="nameForm">
+    <p class="kicker" id="nameKicker">New playlist</p>
+    <input id="nameIn" maxlength="60" placeholder="Name it… e.g. Late-night Khusrau" autocomplete="off">
+    <div class="dlg-act"><button class="pill" value="cancel" type="submit" formnovalidate>Cancel</button><button class="pill solid" value="ok" type="submit">Save</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="content.js?v=1797597035"></script>
+<script src="content2.js?v=1797597035"></script>
+<script src="library.js?v=1797597035"></script>
+<script src="albums.js?v=1797597035"></script>
+<script src="app.js?v=1797597035"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
